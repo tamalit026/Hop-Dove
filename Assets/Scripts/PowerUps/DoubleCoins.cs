@@ -6,13 +6,13 @@ public sealed class DoubleCoins : PowerUp
     {
         if (player == null) return;
 
-        player.CoinsMultiplier = 2f;
+        player.SetCoinsMultiplier(2f);
         StartDuration(player);
     }
     public override void Deactivate(Player player)
     {
         if (player != null)
-            player.CoinsMultiplier = 1f;
+            player.SetCoinsMultiplier(1f);
     }
     protected override string GetActivationMessage()
     {

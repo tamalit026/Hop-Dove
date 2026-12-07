@@ -51,7 +51,10 @@ public sealed class Plant : Enemy
     public override bool DetectPlayer(Player player)
     {
         if (player == null) return false;
-        return Vector2.Distance(transform.position, player.transform.position) <= attackRange;
+
+        return transform.IsInRange(
+            player.transform,
+            attackRange);
     }
 
     protected override void Die()

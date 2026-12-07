@@ -66,6 +66,9 @@ public sealed class Slug : Enemy
     public override bool DetectPlayer(Player player)
     {
         if (player == null) return false;
-        return Vector2.Distance(transform.position, player.transform.position) <= detectionRange;
+
+        return transform.IsInRange(
+            player.transform,
+            detectionRange);
     }
 }
