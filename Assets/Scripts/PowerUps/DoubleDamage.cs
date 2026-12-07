@@ -6,14 +6,14 @@ public sealed class DoubleDamage : PowerUp
     {
         if (player == null) return;
 
-        player.DamageMultiplier = 2f;
+        player.SetDamageMultiplier(2f);
         StartDuration(player);
     }
 
     public override void Deactivate(Player player)
     {
         if (player != null)
-            player.DamageMultiplier = 1f;
+            player.SetDamageMultiplier(1f);
     }
 
     protected override string GetActivationMessage()

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 //TP2 - Eileen Moscovich.
-public sealed class Control : MonoBehaviour
+public sealed class PlayerController : MonoBehaviour
 {
     private Player player;
 

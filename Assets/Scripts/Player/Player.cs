@@ -14,9 +14,39 @@ public sealed class Player : MonoBehaviour
 
     public int Health => health;
     public int MaxHealth => maxHealth;
-    public float DamageMultiplier { get => damageMultiplier; set => damageMultiplier = value; }
-    public float CoinsMultiplier { get => coinsMultiplier; set => coinsMultiplier = value; }
-    public bool IsInvulnerable { get => isInvulnerable; set => isInvulnerable = value; }
+
+    public float DamageMultiplier
+    {
+        get => damageMultiplier;
+        private set => damageMultiplier = value;
+    }
+
+    public float CoinsMultiplier
+    {
+        get => coinsMultiplier;
+        private set => coinsMultiplier = value;
+    }
+
+    public bool IsInvulnerable
+    {
+        get => isInvulnerable;
+        private set => isInvulnerable = value;
+    }
+
+    public void SetDamageMultiplier(float value)
+    {
+        DamageMultiplier = value;
+    }
+
+    public void SetCoinsMultiplier(float value)
+    {
+        CoinsMultiplier = value;
+    }
+
+    public void SetInvulnerable(bool value)
+    {
+        IsInvulnerable = value;
+    }
 
     public PlayerMovement MovementComponent { get; private set; }
     public PlayerAttack AttackComponent { get; private set; }
@@ -40,9 +70,13 @@ public sealed class Player : MonoBehaviour
 
         if (MovementComponent != null)
         {
-            MovementComponent.Initialize(startingStats.MovementSpeed,startingStats.JumpForce);
+            MovementComponent.Initialize(
+                startingStats.MovementSpeed,
+                startingStats.JumpForce
+            );
         }
     }
+
     private void Start()
     {
         OnHealthChanged?.Invoke(health, maxHealth);
@@ -50,20 +84,21 @@ public sealed class Player : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-
         if (isInvulnerable) return;
 
-        if (isInvulnerable) return;
+        health = Mathf.Max(0, health - damage);
 
-            health = Mathf.Max(0, health - damage);
-            OnHealthChanged?.Invoke(health, maxHealth);
+        OnHealthChanged?.Invoke(health, maxHealth);
 
         AudioManager.Instance.PlaySFX(SoundEffect.TakeDamage);
 
         if (health <= 0)
         {
-            if (animator != null) animator.SetTrigger("Dead");
+            if (animator != null)
+                animator.SetTrigger("Dead");
+
             OnPlayerDied?.Invoke();
+
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.TriggerDefeat();
@@ -71,20 +106,37 @@ public sealed class Player : MonoBehaviour
         }
         else
         {
-            if (animator != null) animator.SetTrigger("Hurt");
+            if (animator != null)
+                animator.SetTrigger("Hurt");
         }
     }
+
     public void Heal(int amount)
     {
         health = Mathf.Min(maxHealth, health + amount);
         OnHealthChanged?.Invoke(health, maxHealth);
     }
+
     public void AddScore(int amount)
     {
         int finalAmount = Mathf.RoundToInt(amount * coinsMultiplier);
+
         if (ScoreManager.Instance != null)
         {
             ScoreManager.Instance.AddScore(finalAmount);
         }
+    }
+
+    public bool IsAlive()
+    {
+        return health > 0;
+    }
+
+    public float GetHealthPercentage()
+    {
+        if (maxHealth <= 0)
+            return 0f;
+
+        return (float)health / maxHealth;
     }
 }

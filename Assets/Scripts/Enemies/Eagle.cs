@@ -33,10 +33,14 @@ public sealed class Eagle : Enemy
     public override bool DetectPlayer(Player player)
     {
         if (player == null) return false;
-        if (player.IsInvulnerable) return false; 
+        if (player.IsInvulnerable) return false;
 
-        if (Vector2.Distance(transform.position, player.transform.position) > detectionRange)
+        if (!transform.IsInRange(
+        player.transform,
+        detectionRange))
+        {
             return false;
+        }
 
         return Mathf.Abs(transform.position.y - player.transform.position.y) <= grabHeight;
     }

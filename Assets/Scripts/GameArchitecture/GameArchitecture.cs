@@ -1,6 +1,7 @@
 using UnityEngine;
 
 //TP2 - Eileen Moscovich.
+
 public enum GameState
 {
     MainMenu,
@@ -23,7 +24,7 @@ public enum SoundEffect
 }
 
 [System.Serializable]
-public struct PlayerStats
+public class PlayerStats
 {
     public int Health;
     public int MaxHealth;
@@ -42,6 +43,7 @@ public struct PlayerStats
 public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     private static T _instance;
+
     public static T Instance
     {
         get
@@ -49,15 +51,18 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
             if (_instance == null)
             {
                 _instance = FindFirstObjectByType<T>();
+
                 if (_instance == null)
                 {
                     GameObject go = new GameObject(typeof(T).Name);
                     _instance = go.AddComponent<T>();
                 }
             }
+
             return _instance;
         }
     }
+
     protected virtual void Awake()
     {
         if (_instance == null)
@@ -75,14 +80,14 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 
 public static class PlayerExtensions
 {
-    public static bool IsAlive(this Player player)
+    public static bool IsInRange(
+        this Transform source,
+        Transform target,
+        float range)
     {
-        return player != null && player.Health > 0;
-    }
-
-    public static float GetHealthPercentage(this Player player)
-    {
-        if (player == null || player.MaxHealth <= 0) return 0f;
-        return (float)player.Health / player.MaxHealth;
+        return Vector2.Distance(
+            source.position,
+            target.position)
+            <= range;
     }
 }
