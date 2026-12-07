@@ -1,7 +1,7 @@
 using UnityEngine;
 
 //TP2 - Eileen Moscovich.
-public sealed class Attack : MonoBehaviour
+public sealed class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private int damage = 20;
     [SerializeField] private float attackCooldown = 0.8f;

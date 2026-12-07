@@ -9,7 +9,7 @@ public sealed class AttackHitbox : MonoBehaviour
     [SerializeField] private SpriteRenderer playerSprite;
     [SerializeField] private float extraDistanceWhenFlipped = 0.3f;
 
-    private Attack attack;
+    private PlayerAttack attack;
     private bool canHit = false;
     private Vector3 initialHitboxLocalPosition;
     private Transform hitboxTransform;
@@ -18,7 +18,7 @@ public sealed class AttackHitbox : MonoBehaviour
 
     private void Awake()
     {
-        attack = GetComponent<Attack>();
+        attack = GetComponent<PlayerAttack>();
 
         if (playerSprite == null)
             playerSprite = GetComponentInParent<SpriteRenderer>();
@@ -62,16 +62,18 @@ public sealed class AttackHitbox : MonoBehaviour
     {
         if (!canHit) return;
 
-        if ((enemyLayer.value & (1 << collision.gameObject.layer)) == 0)
-            return;
+        IInteractable interactable =
+            collision.GetComponentInParent<IInteractable>();
 
-        Chest chest = collision.GetComponentInParent<Chest>();
-
-        if (chest != null)
+        if (interactable != null)
         {
-            chest.Open();
+            Player player = GetComponentInParent<Player>();
+            interactable.Interact(player);
             return;
         }
+
+        if ((enemyLayer.value & (1 << collision.gameObject.layer)) == 0)
+            return;
 
         Enemy enemy = collision.GetComponentInParent<Enemy>();
 
