@@ -18,9 +18,9 @@ public sealed class Player : MonoBehaviour
     public float CoinsMultiplier { get => coinsMultiplier; set => coinsMultiplier = value; }
     public bool IsInvulnerable { get => isInvulnerable; set => isInvulnerable = value; }
 
-    public Movement MovementComponent { get; private set; }
-    public Attack AttackComponent { get; private set; }
-    public Control ControlComponent { get; private set; }
+    public PlayerMovement MovementComponent { get; private set; }
+    public PlayerAttack AttackComponent { get; private set; }
+    public PlayerController ControlComponent { get; private set; }
 
     private Animator animator;
 
@@ -29,9 +29,10 @@ public sealed class Player : MonoBehaviour
 
     private void Awake()
     {
-        MovementComponent = GetComponent<Movement>();
-        AttackComponent = GetComponent<Attack>();
-        ControlComponent = GetComponent<Control>();
+        MovementComponent = GetComponent<PlayerMovement>();
+        AttackComponent = GetComponent<PlayerAttack>();
+        ControlComponent = GetComponent<PlayerController>();
+
         animator = GetComponent<Animator>();
 
         maxHealth = startingStats.MaxHealth;

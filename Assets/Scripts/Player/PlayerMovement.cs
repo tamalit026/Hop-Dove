@@ -1,7 +1,7 @@
 using UnityEngine;
 
 //TP2 - Eileen Moscovich.
-public sealed class Movement : MonoBehaviour
+public sealed class PlayerMovement : MonoBehaviour
 {
     private float moveSpeed;
     private float jumpForce;

@@ -24,8 +24,7 @@ public sealed class Chest : MonoBehaviour, IInteractable
     }
     public void Interact(Player player)
     {
-        if (player != null)
-            Open();
+        Open();
     }
     public void Open()
     {
