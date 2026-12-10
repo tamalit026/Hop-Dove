@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//TP2 - Itamar Graterol
+//TPFinal - Itamar Graterol
 
 public class FloatingItem : MonoBehaviour
 {

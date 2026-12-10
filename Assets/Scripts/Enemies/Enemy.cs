@@ -1,13 +1,10 @@
 using UnityEngine;
 
-//TP2 - Agustina Mendiri
+//TPFinal - Agustina Mendiri
 public abstract class Enemy : MonoBehaviour
 {
-    [SerializeField] protected int health = 50;
-    [SerializeField] protected int damage = 10;
-    [SerializeField] protected float moveSpeed = 2f;
-
-    [SerializeField] protected float detectionRange = 5f; 
+    [SerializeField]
+    protected EnemyStats stats = new EnemyStats(50, 10, 2f, 5f);
     [SerializeField] protected LayerMask detectionMask;    
 
     protected float nextAttackTime = 0f;
@@ -36,8 +33,11 @@ public abstract class Enemy : MonoBehaviour
     public virtual void TakeDamage(int dmg)
     {
         if (isDead) return;
-        health -= dmg;
-        if (health <= 0) Die();
+
+        stats.Health -= dmg;
+
+        if (stats.Health <= 0)
+            Die();
     }
     protected virtual void Die()
     {

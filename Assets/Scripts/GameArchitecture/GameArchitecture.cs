@@ -1,7 +1,6 @@
 using UnityEngine;
 
-//TP2 - Eileen Moscovich.
-
+//TPFinal - Eileen Moscovich
 public enum GameState
 {
     MainMenu,
@@ -24,19 +23,19 @@ public enum SoundEffect
 }
 
 [System.Serializable]
-public class PlayerStats
+public struct EnemyStats
 {
     public int Health;
-    public int MaxHealth;
-    public float MovementSpeed;
-    public float JumpForce;
+    public int Damage;
+    public float MoveSpeed;
+    public float DetectionRange;
 
-    public PlayerStats(int health, int maxHealth, float movementSpeed, float jumpForce)
+    public EnemyStats(int health, int damage, float moveSpeed, float detectionRange)
     {
         Health = health;
-        MaxHealth = maxHealth;
-        MovementSpeed = movementSpeed;
-        JumpForce = jumpForce;
+        Damage = damage;
+        MoveSpeed = moveSpeed;
+        DetectionRange = detectionRange;
     }
 }
 
@@ -77,17 +76,18 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
         }
     }
 }
-
-public static class PlayerExtensions
+public static class TransformExtensions
 {
     public static bool IsInRange(
         this Transform source,
         Transform target,
         float range)
     {
+        if (source == null || target == null || range < 0f)
+            return false;
+
         return Vector2.Distance(
             source.position,
-            target.position)
-            <= range;
+            target.position) <= range;
     }
 }

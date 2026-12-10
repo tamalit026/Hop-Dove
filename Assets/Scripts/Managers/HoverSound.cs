@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public class HoverSound : MonoBehaviour, IPointerEnterHandler
 {
     public void OnPointerEnter(PointerEventData eventData)

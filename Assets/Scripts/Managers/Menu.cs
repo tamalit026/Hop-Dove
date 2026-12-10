@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public class Menu : MonoBehaviour
 {
     [SerializeField] private GameObject mainPanel; 

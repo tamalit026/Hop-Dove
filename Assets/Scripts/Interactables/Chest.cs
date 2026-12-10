@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-//TP2 - Itamar Graterol
+//TPFinal - Itamar Graterol
 
 public sealed class Chest : MonoBehaviour, IInteractable
 {

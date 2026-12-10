@@ -1,9 +1,10 @@
 using UnityEngine;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public sealed class AcidPool : Obstacle
 {
     [SerializeField] private float damageInterval = 1f;
+    [SerializeField] private ParticleSystem damageParticles;
 
     private float nextDamageTime;
     protected override void OnTriggerEnter2D(Collider2D other)
@@ -24,10 +25,14 @@ public sealed class AcidPool : Obstacle
         if (Time.time >= nextDamageTime)
         {
             player.TakeDamage(damage);
+            ApplyEffect(player);
+
             nextDamageTime = Time.time + damageInterval;
         }
     }
     protected override void ApplyEffect(Player player)
     {
+        if (damageParticles != null)
+            damageParticles.Play();
     }
 }

@@ -1,48 +1,22 @@
 using System;
 using UnityEngine;
 
-// TP2 - Itamar Graterol
+// TPFinal - Itamar Graterol
 public sealed class Player : MonoBehaviour
 {
-    [SerializeField] private int health;
-    [SerializeField] private int maxHealth;
-    [SerializeField] private PlayerStats startingStats = new PlayerStats(100, 100, 5f, 5f);
-
-    [SerializeField] private float damageMultiplier = 1f;
-    [SerializeField] private float coinsMultiplier = 1.0f;
-    [SerializeField] private bool isInvulnerable = false;
-
-    public int Health => health;
-    public int MaxHealth => maxHealth;
-
-    public float DamageMultiplier
-    {
-        get => damageMultiplier;
-        private set => damageMultiplier = value;
-    }
-
-    public float CoinsMultiplier
-    {
-        get => coinsMultiplier;
-        private set => coinsMultiplier = value;
-    }
-
-    public bool IsInvulnerable
-    {
-        get => isInvulnerable;
-        private set => isInvulnerable = value;
-    }
-
+    [SerializeField] private int health = 100;
+    [SerializeField] private int maxHealth = 100;
+    public float DamageMultiplier { get; private set; } = 1f;
+    public float CoinsMultiplier { get; private set; } = 1f;
+    public bool IsInvulnerable { get; private set; } = false;
     public void SetDamageMultiplier(float value)
     {
         DamageMultiplier = value;
     }
-
     public void SetCoinsMultiplier(float value)
     {
         CoinsMultiplier = value;
     }
-
     public void SetInvulnerable(bool value)
     {
         IsInvulnerable = value;
@@ -65,16 +39,7 @@ public sealed class Player : MonoBehaviour
 
         animator = GetComponent<Animator>();
 
-        maxHealth = startingStats.MaxHealth;
-        health = Mathf.Clamp(startingStats.Health, 0, maxHealth);
-
-        if (MovementComponent != null)
-        {
-            MovementComponent.Initialize(
-                startingStats.MovementSpeed,
-                startingStats.JumpForce
-            );
-        }
+        health = Mathf.Clamp(health, 0, maxHealth);
     }
 
     private void Start()
@@ -84,7 +49,7 @@ public sealed class Player : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isInvulnerable) return;
+        if (IsInvulnerable) return;
 
         health = Mathf.Max(0, health - damage);
 
@@ -119,24 +84,17 @@ public sealed class Player : MonoBehaviour
 
     public void AddScore(int amount)
     {
-        int finalAmount = Mathf.RoundToInt(amount * coinsMultiplier);
+        int finalAmount = Mathf.RoundToInt(amount * CoinsMultiplier);
 
         if (ScoreManager.Instance != null)
         {
             ScoreManager.Instance.AddScore(finalAmount);
         }
     }
-
-    public bool IsAlive()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        return health > 0;
-    }
+        IInteractable interactable = other.GetComponentInParent<IInteractable>();
 
-    public float GetHealthPercentage()
-    {
-        if (maxHealth <= 0)
-            return 0f;
-
-        return (float)health / maxHealth;
+        if (interactable != null) interactable.Interact(this);
     }
 }

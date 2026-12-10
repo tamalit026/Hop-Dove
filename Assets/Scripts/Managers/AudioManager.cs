@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public class AudioManager : Singleton<AudioManager>
 {
     [System.Serializable]

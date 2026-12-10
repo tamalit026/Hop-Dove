@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-//TP2 - Agustina Mendiri
+//TPFinal - Agustina Mendiri
 
 public class UIManager : MonoBehaviour
 {

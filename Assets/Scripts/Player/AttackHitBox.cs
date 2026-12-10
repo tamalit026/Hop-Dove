@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public sealed class AttackHitbox : MonoBehaviour
 {
     [SerializeField] private Collider2D hitbox;
@@ -61,16 +61,6 @@ public sealed class AttackHitbox : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!canHit) return;
-
-        IInteractable interactable =
-            collision.GetComponentInParent<IInteractable>();
-
-        if (interactable != null)
-        {
-            Player player = GetComponentInParent<Player>();
-            interactable.Interact(player);
-            return;
-        }
 
         if ((enemyLayer.value & (1 << collision.gameObject.layer)) == 0)
             return;
