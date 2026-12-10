@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//TP2 - Agustina Mendiri
+//TPFinal - Agustina Mendiri
 
 public sealed class Spikes : Obstacle
 {

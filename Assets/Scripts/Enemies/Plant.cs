@@ -1,9 +1,8 @@
 using UnityEngine;
 
-//TP2 - Agustina Mendiri
+//TPFinal - Agustina Mendiri
 public sealed class Plant : Enemy
 {
-    [SerializeField] private float attackRange = 8f;
     [SerializeField] private float attackCooldown = 2f;
     [SerializeField] private float attackDelay = 0.25f;  
     [SerializeField] private GameObject projectilePrefab;
@@ -54,7 +53,7 @@ public sealed class Plant : Enemy
 
         return transform.IsInRange(
             player.transform,
-            attackRange);
+            stats.DetectionRange);
     }
 
     protected override void Die()

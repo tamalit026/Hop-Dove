@@ -1,10 +1,10 @@
 using UnityEngine;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public sealed class PlayerMovement : MonoBehaviour
 {
-    private float moveSpeed;
-    private float jumpForce;
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float jumpForce = 6f;
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -42,11 +42,6 @@ public sealed class PlayerMovement : MonoBehaviour
         {
             canDoubleJump = true;
         }
-    }
-    public void Initialize(float speed, float jump)
-    {
-        moveSpeed = speed;
-        jumpForce = jump;
     }
     public void Move(float direction)
     {

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public abstract class PowerUp : MonoBehaviour
 {
     [SerializeField] protected float duration = 5f;

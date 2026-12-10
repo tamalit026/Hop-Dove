@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public sealed class ParallaxMovement : MonoBehaviour
 {
     private Transform cam;

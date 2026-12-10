@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//TP2 - Agustina Mendiri
+//TPFinal - Agustina Mendiri
 public sealed class Slug : Enemy
 {
     [SerializeField] private float attackRange = 1.5f;
@@ -30,11 +30,8 @@ public sealed class Slug : Enemy
         if (spriteRenderer != null)
             spriteRenderer.flipX = targetPlayer.transform.position.x > transform.position.x;
 
-        float distance = Vector2.Distance(transform.position, targetPlayer.transform.position);
-
-        if (distance <= attackRange)
+        if (transform.IsInRange( targetPlayer.transform,attackRange))
         {
-   
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
 
             if (Time.time >= lastAttackTime + attackCooldown)
@@ -46,7 +43,7 @@ public sealed class Slug : Enemy
         else
         {
             float dir = targetPlayer.transform.position.x > transform.position.x ? 1f : -1f;
-            rb.linearVelocity = new Vector2(dir * moveSpeed, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(dir * stats.MoveSpeed, rb.linearVelocity.y);
         }
     }
     public override void TakeDamage(int damageAmount)
@@ -57,10 +54,9 @@ public sealed class Slug : Enemy
     {
         animator?.SetTrigger("Attack");
 
-        if (targetPlayer != null &&
-            Vector2.Distance(transform.position, targetPlayer.transform.position) <= attackRange)
+        if (targetPlayer != null && transform.IsInRange(targetPlayer.transform, attackRange))
         {
-            targetPlayer.TakeDamage(damage);
+            targetPlayer.TakeDamage(stats.Damage);
         }
     }
     public override bool DetectPlayer(Player player)
@@ -69,6 +65,6 @@ public sealed class Slug : Enemy
 
         return transform.IsInRange(
             player.transform,
-            detectionRange);
+            stats.DetectionRange);
     }
 }

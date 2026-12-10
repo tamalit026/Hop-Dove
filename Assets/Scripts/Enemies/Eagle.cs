@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-//TP2 - Itamar Graterol
+//TPFinal - Itamar Graterol
 public sealed class Eagle : Enemy
 {
     [SerializeField] private float grabHeight = 1.5f;    
@@ -16,8 +16,7 @@ public sealed class Eagle : Enemy
 
     protected override void Awake()
     {
-        base.Awake();          
-        detectionRange = 5f;   
+        base.Awake();            
     }
     protected override void Update()
     {
@@ -37,7 +36,7 @@ public sealed class Eagle : Enemy
 
         if (!transform.IsInRange(
         player.transform,
-        detectionRange))
+        stats.DetectionRange))
         {
             return false;
         }
@@ -79,7 +78,7 @@ public sealed class Eagle : Enemy
             grabbedPlayer.transform.localPosition = Vector3.zero;
         };
 
-        grabbedPlayer.TakeDamage(damage);
+        grabbedPlayer.TakeDamage(stats.Damage);
 
 
         grabCoroutine = StartCoroutine(GrabRoutine());

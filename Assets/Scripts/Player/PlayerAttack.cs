@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public sealed class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private int damage = 20;

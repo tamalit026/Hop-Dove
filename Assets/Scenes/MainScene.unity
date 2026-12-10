@@ -25333,6 +25333,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1928106535}
     m_Modifications:
+    - target: {fileID: 2106518303089961163, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3219038503837794058, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.67
@@ -25377,11 +25381,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: AcidPool
       objectReference: {fileID: 0}
+    - target: {fileID: 4447576660092905543, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+      propertyPath: lengthInSec
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7048297496932796271, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.0235505
+      objectReference: {fileID: 0}
+    - target: {fileID: 7048297496932796271, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.0235505
+      objectReference: {fileID: 0}
+    - target: {fileID: 7048297496932796271, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.0235505
+      objectReference: {fileID: 0}
+    - target: {fileID: 7662322795339599251, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+      propertyPath: damageParticles
+      value: 
+      objectReference: {fileID: 1558970496608492949}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+--- !u!198 &1558970496608492949 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4447576660092905543, guid: a8a10ebfa2a3d0743989474cdc1713a2, type: 3}
+  m_PrefabInstance: {fileID: 1558970496608492948}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3030523682446353307
 PrefabInstance:
   m_ObjectHideFlags: 0

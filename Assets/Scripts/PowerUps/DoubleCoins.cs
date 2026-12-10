@@ -1,5 +1,5 @@
 
-//TP2 - Eileen Moscovich.
+//TPFinal - Eileen Moscovich.
 public sealed class DoubleCoins : PowerUp
 {
     public override void Activate(Player player)
